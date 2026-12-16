@@ -1,8 +1,8 @@
 # Knotplane templates
 
-Knotplane's official catalog entries, their metadata, and the validation shared
-with `Knotplane/core` live here. This repository contains no credentials and
-does not contact source repositories or registries.
+Knotplane's official catalog entries, starter sources, and the validation
+shared with `Knotplane/core` live here. This repository contains no credentials
+and does not contact source repositories or registries.
 
 The initial catalog contains one Docker-image template because the current core
 can plan and run image sources. Git copying, existing-Git references, and OCI

@@ -14,6 +14,12 @@ test("catalog entries are copied and contain a Changes payload", () => {
   });
 });
 
+test("the image source is defined once in catalog metadata", () => {
+  const template = catalogTemplate("nginx-web");
+  const service = template.payload.services as Array<Record<string, unknown>>;
+  assert.equal(service[0]?.image, template.source.image);
+});
+
 test("template payloads never accept literal variables", () => {
   assert.throws(() => validateTemplatePayload({ services: [{ variables: { TOKEN: "secret" } }] }), /variables or secrets/);
   assert.deepEqual(validateTemplatePayload({ services: [] }), { services: [] });

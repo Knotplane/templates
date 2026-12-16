@@ -6,6 +6,6 @@
   "version": "1.0.0",
   "source": { "mode": "image", "image": "nginx:1.27-alpine" },
   "services": {
-    "web": { "kind": "web", "image": "nginx:1.27-alpine", "port": 80 }
+    "web": { "kind": "web", "port": 80 }
   }
 }

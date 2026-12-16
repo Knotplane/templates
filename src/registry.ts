@@ -66,7 +66,12 @@ function readCatalogFile(): CatalogFile {
 }
 
 function toCatalogTemplate(file: CatalogFile): CatalogTemplate {
-  const services = Object.entries(file.services).map(([name, service]) => ({ name, ...service }));
+  const services = Object.entries(file.services).map(([name, service]) => {
+    if ("image" in service || "git" in service) {
+      throw new Error("Image catalog services inherit the catalog source");
+    }
+    return { name, image: file.source.image, ...service };
+  });
   return {
     id: file.id,
     name: file.name,
